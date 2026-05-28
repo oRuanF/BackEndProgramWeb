@@ -1,0 +1,80 @@
+openapi: 3.0.0
+
+info:
+  title: API de Publicações - Ruan Casarotto
+  description: API responsável pelo gerenciamento de artigos e publicações da plataforma.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api
+    description: Ambiente local de desenvolvimento
+
+paths:
+
+  /publicacoes:
+
+    get:
+      summary: Buscar publicações
+      description: Retorna todas as publicações registradas no sistema.
+      responses:
+        '200':
+          description: Lista de publicações retornada com sucesso.
+
+    post:
+      summary: Adicionar nova publicação
+      description: Cria uma nova publicação no banco de dados.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descricao:
+                  type: string
+                autor:
+                  type: string
+      responses:
+        '201':
+          description: Publicação cadastrada com sucesso.
+
+  /publicacoes/{id}:
+
+    patch:
+      summary: Editar publicação
+      description: Atualiza parcialmente os dados de uma publicação através do ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titulo:
+                  type: string
+                descricao:
+                  type: string
+      responses:
+        '200':
+          description: Publicação atualizada com sucesso.
+
+    delete:
+      summary: Remover publicação
+      description: Exclui uma publicação específica utilizando seu ID.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '204':
+          description: Publicação removida com sucesso.
