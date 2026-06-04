@@ -1,4 +1,13 @@
 app.js
+app.use (express.json());
+
+/* IMPORTA ROTA DE LOGIN*/
+const authRoutes = require('./routes/auth');
+app.use(authRoutes);
+
+/* IMPORTA MIDDLEWARE */
+const verifyToken = require('./middlewares/verifyToken');
+
 const express = require("express");
 const cors = require("cors");
 const swaggerUi = require('swagger-ui-express');
@@ -11,16 +20,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1. Configuração do Swagger
+
 const swaggerFilePath = path.join(__dirname, 'swagger.yaml');
 const swaggerDocument = jsYaml.load(fs.readFileSync(swaggerFilePath, 'utf8'));
 
-// 2. Rota da documentação
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 const publicacoes = [];
 
-// Loop geração automatica das 30 publicações.
 for (let i = 1; i <= 30; i++) {
     publicacoes.push({
         id: i,
@@ -33,18 +40,14 @@ for (let i = 1; i <= 30; i++) {
             : "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150"
     });
 }
-
-// 3. ROTA EXIGIDA: GET /posts (Retorna o JSON com todos os posts)
 app.get('/posts', (req, res) => {
     res.json(publicacoes);
 });
 
-// 4. Sua rota padrão
 app.get('/', (req, res) => {
     res.send('Sou o Projeto de Node + Express! Acesse /posts para ver os dados ou /api-docs para o Swagger.');
 });
 
-// O Render define automaticamente a porta pela variável de ambiente process.env.PORT
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Servidor rodando com sucesso!`);
